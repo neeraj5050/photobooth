@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+/* ==========================================
+   PHOTOSTUDIO COMIC — DESIGN SYSTEM
+   Comic-book themed CSS with halftone,
+   bold outlines, and pop-art aesthetics
+   ========================================== */
+
+/* Custom Tailwind Theme */
+@theme {
+  --color-comic-yellow: #FFD700;
+  --color-comic-red: #FF1B1B;
+  --color-comic-blue: #1E90FF;
+  --color-comic-green: #39FF14;
+  --color-comic-pink: #FF69B4;
+  --color-comic-orange: #FF6B35;
+  --color-comic-purple: #9B59B6;
+  --color-comic-dark: #1a1a2e;
+  --color-comic-darker: #0f0f1a;
+  --color-comic-panel: #2a2a3e;
+  --color-comic-surface: #1e1e32;
+
+  --font-comic: 'Bangers', cursive;
+  --font-body: 'Poppins', sans-serif;
+}
+
+/* ===== ROOT VARIABLES ===== */
+:root {
+  --border-comic: 3px solid #000;
+  --border-comic-thick: 4px solid #000;
+  --shadow-comic: 4px 4px 0px #000;
+  --shadow-comic-lg: 6px 6px 0px #000;
+  --shadow-comic-xl: 8px 8px 0px #000;
+}
+
+/* ===== GLOBAL RESETS ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-comic-darker);
+  color: #ffffff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ===== HALFTONE BACKGROUND ===== */
+.halftone-bg {
+  position: relative;
+}
+
+.halftone-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 215, 0, 0.06) 1px, transparent 1px);
+  background-size: 12px 12px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.halftone-dense::before {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* ===== COMIC PANEL FRAME ===== */
+.comic-panel {
+  border: var(--border-comic-thick);
+  box-shadow: var(--shadow-comic-lg);
+  background: var(--color-comic-panel);
+  border-radius: 4px;
+  position: relative;
+}
+
+.comic-panel-white {
+  border: var(--border-comic-thick);
+  box-shadow: var(--shadow-comic-lg);
+  background: #ffffff;
+  border-radius: 4px;
+}
+
+/* ===== COMIC BUTTONS ===== */
+.comic-btn {
+  font-family: var(--font-comic);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border: 3px solid #000;
+  box-shadow: var(--shadow-comic);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.comic-btn:hover {
+  transform: translate(-2px, -2px) rotate(-1deg);
+  box-shadow: var(--shadow-comic-lg);
+}
+
+.comic-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000;
+}
+
+.comic-btn-primary {
+  background: var(--color-comic-yellow);
+  color: #000;
+}
+
+.comic-btn-danger {
+  background: var(--color-comic-red);
+  color: #fff;
+}
+
+.comic-btn-blue {
+  background: var(--color-comic-blue);
+  color: #fff;
+}
+
+.comic-btn-green {
+  background: var(--color-comic-green);
+  color: #000;
+}
+
+.comic-btn-small {
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-width: 2px;
+  box-shadow: 2px 2px 0px #000;
+  letter-spacing: 1px;
+}
+
+.comic-btn-small:hover {
+  box-shadow: 3px 3px 0px #000;
+}
+
+/* ===== COMIC ICON BUTTON ===== */
+.comic-icon-btn {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0px #000;
+  background: var(--color-comic-panel);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-radius: 4px;
+}
+
+.comic-icon-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #000;
+  background: var(--color-comic-yellow);
+  color: #000;
+}
+
+.comic-icon-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0px 0px 0px #000;
+}
+
+.comic-icon-btn.active {
+  background: var(--color-comic-yellow);
+  color: #000;
+}
+
+/* ===== SPEECH BUBBLE ===== */
+.speech-bubble {
+  position: relative;
+  background: #fff;
+  color: #000;
+  border: 3px solid #000;
+  border-radius: 20px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-comic);
+  font-family: var(--font-body);
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 20px solid #000;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 33px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 17px solid #fff;
+  z-index: 1;
+}
+
+/* ===== BURST/STARBURST SHAPE ===== */
+.comic-burst {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-comic);
+  font-size: 1rem;
+  color: #000;
+  background: var(--color-comic-yellow);
+  padding: 10px 18px;
+  clip-path: polygon(
+    50% 0%, 61% 15%, 78% 5%, 75% 25%, 95% 25%, 83% 40%, 100% 50%,
+    83% 60%, 95% 75%, 75% 75%, 78% 95%, 61% 85%, 50% 100%,
+    39% 85%, 22% 95%, 25% 75%, 5% 75%, 17% 60%, 0% 50%,
+    17% 40%, 5% 25%, 25% 25%, 22% 5%, 39% 15%
+  );
+}
+
+/* ===== COMIC CARD ===== */
+.comic-card {
+  border: 3px solid #000;
+  box-shadow: var(--shadow-comic);
+  background: var(--color-comic-panel);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.15s ease;
+}
+
+.comic-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-comic-lg);
+}
+
+/* ===== TOOLBAR STYLES ===== */
+.toolbar-panel {
+  background: var(--color-comic-surface);
+  border: 3px solid #000;
+  box-shadow: var(--shadow-comic);
+}
+
+.toolbar-tab {
+  font-family: var(--font-comic);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border: 2px solid #000;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: var(--color-comic-panel);
+  color: #ccc;
+}
+
+.toolbar-tab:hover {
+  background: var(--color-comic-yellow);
+  color: #000;
+}
+
+.toolbar-tab.active {
+  background: var(--color-comic-yellow);
+  color: #000;
+  box-shadow: 2px 2px 0px #000;
+}
+
+/* ===== SLIDER STYLES ===== */
+.comic-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: #333;
+  border: 2px solid #000;
+  border-radius: 0;
+  outline: none;
+}
+
+.comic-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--color-comic-yellow);
+  border: 2px solid #000;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+}
+
+.comic-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--color-comic-yellow);
+  border: 2px solid #000;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+}
+
+/* ===== FILTER THUMBNAIL ===== */
+.filter-thumb {
+  border: 3px solid #000;
+  box-shadow: 2px 2px 0px #000;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.filter-thumb:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 4px 4px 0px #000;
+}
+
+.filter-thumb.active {
+  border-color: var(--color-comic-yellow);
+  box-shadow: 0 0 0 2px var(--color-comic-yellow), 3px 3px 0px #000;
+}
+
+.filter-thumb .filter-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.85);
+  color: var(--color-comic-yellow);
+  font-family: var(--font-comic);
+  font-size: 0.65rem;
+  text-align: center;
+  padding: 2px 4px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ===== STICKER/FRAME GRID ===== */
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.asset-item {
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0px #000;
+  background: var(--color-comic-panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 8px;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  font-size: 1.8rem;
+}
+
+.asset-item:hover {
+  transform: scale(1.08) rotate(-2deg);
+  box-shadow: 3px 3px 0px #000;
+  background: var(--color-comic-yellow);
+}
+
+/* ===== COUNTDOWN ANIMATION ===== */
+@keyframes countdownPulse {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+.countdown-number {
+  font-family: var(--font-comic);
+  font-size: 8rem;
+  color: var(--color-comic-yellow);
+  text-shadow: 4px 4px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000;
+  animation: countdownPulse 0.8s ease-out forwards;
+}
+
+/* ===== LOADING ANIMATION ===== */
+@keyframes comicSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(90deg) scale(1.1); }
+  50% { transform: rotate(180deg) scale(1); }
+  75% { transform: rotate(270deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes comicPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.comic-loading {
+  animation: comicSpin 1.5s linear infinite;
+}
+
+.comic-pulse {
+  animation: comicPulse 0.6s ease-in-out infinite;
+}
+
+/* ===== HERO ANIMATIONS ===== */
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes heroPop {
+  0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60% { transform: scale(1.15) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.hero-float { animation: heroFloat 4s ease-in-out infinite; }
+.hero-pop { animation: heroPop 0.6s ease-out forwards; }
+.slide-up { animation: slideUp 0.5s ease-out forwards; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-comic-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border: 1px solid #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-comic-yellow);
+}
+
+/* ===== UTILITY ===== */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Canvas container responsive sizing */
+.canvas-container-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.canvas-container-wrapper canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
